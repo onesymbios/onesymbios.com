@@ -414,7 +414,7 @@
       min-height: 330px;
       margin-bottom: 3rem;
     }
-    .p-panel[hidden] { display: none; }
+    .p-panels[hidden], .p-panel[hidden] { display: none; }
     .p-panel-head { margin-bottom: 1.4rem; }
     .p-panel-kicker {
       font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
@@ -945,7 +945,7 @@
     <p class="p-hint reveal">Explore the Five Ps below. Select a stage to see its elements. Supporting tools are available on request.</p>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ic-lock" viewBox="0 0 10 12"><path d="M2.2 5.2V3.3a2.8 2.8 0 0 1 5.6 0v1.9" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="0.6" y="5.2" width="8.8" height="6.2" rx="1.2" fill="currentColor"/></symbol></svg>
     <div class="flow-pipeline reveal" role="tablist" aria-label="The five stages">
-      <button type="button" class="flow-step" role="tab" id="ptab-1" aria-controls="ppanel-1" aria-selected="true">
+      <button type="button" class="flow-step" role="tab" id="ptab-1" aria-controls="ppanel-1" aria-selected="false" tabindex="0">
         <span class="flow-arrow" aria-hidden="true">→</span>
         <span class="flow-step-n">01</span>
         <span class="flow-step-h">Purpose</span>
@@ -976,9 +976,9 @@
       </button>
     </div>
 
-    <div class="p-panels reveal">
+    <div class="p-panels reveal" hidden>
 
-      <div class="p-panel" id="ppanel-1" data-p="1" role="tabpanel" aria-labelledby="ptab-1">
+      <div class="p-panel" id="ppanel-1" data-p="1" role="tabpanel" aria-labelledby="ptab-1" hidden>
         <div class="p-panel-head">
           <div class="p-panel-kicker">Purpose Elements</div>
           <p>Why the organization exists and why its work matters. These four elements explain its purpose, how it creates value, where it comes from, and what it rules out.</p>
@@ -1288,9 +1288,10 @@
     var pipeline = tabs[0].parentNode;
     var container = panels[0].parentNode;
     var mobile = window.matchMedia('(max-width: 900px)');
-    var active = 0;
+    var active = -1;
     function select(i) {
       active = i;
+      container.hidden = mobile.matches || i < 0;
       tabs.forEach(function (t, j) {
         if (mobile.matches) {
           t.removeAttribute('aria-selected');
@@ -1299,7 +1300,7 @@
         } else {
           t.removeAttribute('aria-expanded');
           t.setAttribute('aria-selected', j === i ? 'true' : 'false');
-          t.setAttribute('tabindex', j === i ? '0' : '-1');
+          t.setAttribute('tabindex', j === (i < 0 ? 0 : i) ? '0' : '-1');
         }
       });
       panels.forEach(function (p, j) { p.hidden = j !== i; });
@@ -1307,7 +1308,6 @@
     function layout() {
       pipeline.setAttribute('role', mobile.matches ? 'group' : 'tablist');
       pipeline.setAttribute('aria-label', 'The five stages');
-      container.hidden = mobile.matches;
       tabs.forEach(function (t, i) {
         t.setAttribute('role', mobile.matches ? 'button' : 'tab');
         panels[i].setAttribute('role', mobile.matches ? 'region' : 'tabpanel');
@@ -1315,7 +1315,7 @@
         if (mobile.matches) t.after(panels[i]);
         else container.appendChild(panels[i]);
       });
-      select(active < 0 && !mobile.matches ? 0 : active);
+      select(active);
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () {
