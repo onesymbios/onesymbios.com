@@ -1155,6 +1155,7 @@
           <span class="p-locked-label">Tools</span>
           <span class="p-lock"><svg aria-hidden="true"><use href="#ic-lock"></use></svg>Symbios Culture Index</span>
           <span class="p-lock"><svg aria-hidden="true"><use href="#ic-lock"></use></svg>Culture Pulse</span>
+          <span class="p-lock" id="coherence-diagnostic" style="scroll-margin-top:6rem;" title="Assess how the Five Ps work together in a real decision"><svg aria-hidden="true"><use href="#ic-lock"></use></svg>Coherence Diagnostic</span>
           <span class="p-lock"><svg aria-hidden="true"><use href="#ic-lock"></use></svg>Clear the Path</span>
 
           <a class="p-request" href="mailto:connect@symbiosculture.com?subject=Symbios%20Culture%20tools">Request access →</a>
@@ -1162,14 +1163,6 @@
       </div>
 
     </div>
-
-    <aside id="coherence-diagnostic" aria-labelledby="coherence-diagnostic-title" class="reveal" style="margin-top:2rem; padding:clamp(1rem, 3vw, 1.5rem); border:1px solid var(--border); border-radius:12px;">
-      <div class="label">Assessment tool</div>
-      <h3 id="coherence-diagnostic-title" style="margin:0.5rem 0;">Coherence Diagnostic</h3>
-      <p style="max-width:68ch; color:var(--muted); line-height:1.7;">Do the Five Ps reinforce each other when a real decision has to be made? Start with one decision, trace what actually happened, and find where the system gets in the way.</p>
-      <p style="max-width:68ch; color:var(--muted); line-height:1.7; margin-top:0.6rem;">If managers are told to own routine calls but every approval still goes to a director, the principle and the practice are at odds. Change the decision rule, then measure whether decisions get faster without increasing rework.</p>
-      <a class="btn btn-outline" style="margin-top:1rem;" href="mailto:connect@symbiosculture.com?subject=Coherence%20Diagnostic">Ask about the Coherence Diagnostic</a>
-    </aside>
 
     <div class="reveal" style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:2rem;">
       <a href="https://docs.google.com/document/d/1NqO3mWb_IbqcVz5jhBJWH066BRYdYpgwzPOTNjtTRg0/preview" class="btn btn-primary" target="_blank" rel="noopener">Read Point Of View</a>
@@ -1341,6 +1334,17 @@
     });
     mobile.addEventListener('change', layout);
     layout();
+    // Open Performance only when someone follows the diagnostic's direct link.
+    function openDiagnosticLink() {
+      if (window.location.hash !== '#coherence-diagnostic') return;
+      var tool = document.getElementById('coherence-diagnostic');
+      var i = panels.indexOf(tool && tool.closest('.p-panel'));
+      if (i < 0) return;
+      select(i);
+      window.requestAnimationFrame(function () { tool.scrollIntoView({ block: 'center' }); });
+    }
+    window.addEventListener('hashchange', openDiagnosticLink);
+    openDiagnosticLink();
   })();
 
   // Enable JS-powered animations only when JS is running
